@@ -64,7 +64,6 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
 
     * Edit the commit message and add the following  as the last line:
         * Closes #1234
-        * Save the file and close the editor
     * `git checkout cn`            # Go back to cn to get latest commits
     * `git pull --rebase upstream cn` # Rebase the cn
     * `git checkout chapter/chapter1`    # Go back to the dev branch
@@ -74,7 +73,7 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
     If you already pushed to your remote, and make changes to the history (like with rebase / squash), your push will be denied. In that case, you need to use the `--force` switch to overwrite the remote history:
 
     ```
-    git push ${USER_NAME} feature/foobar -f # Force push to your remote
+    git push ${USER_NAME} chapter/chapter1 -f # Force push to your remote
     ```
 
     Remember that it’s perfectly fine to overwrite your own history (ie. your fork, or private branch), but you must not (infact never!) overwrite shared history (ie. master, the cn branch, etc). In other words, force push to your fork or branch, but never to branches which you share with other developers and the world.
@@ -110,7 +109,7 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
 
     When your translation is ready for review (which includes updating the documentation and modify), create a pull request on GitHub and add the `to be review` label.
 
-    Then find somebody to review your translation and assign the PR to that person.  You can find people who are interested in your PR touches in the [spreadsheet](https://docs.google.com/spreadsheets/d/1vzPqcYJfz6ouY053E6WUdvS9WR8XqcHPyB7_U-72b_Q/edit#gid=0) or from QQ group: 109764489 .
+    Then find somebody to review your translation and assign the PR to that person.  You can find people who are interested in your PR touches in the [spreadsheet] or from QQ group: 109764489 .
 
     Generally, most PRs should be reviewed by at least two other people:
     * For the first review, try to choose a less experienced person so that they have a chance to learn.
@@ -120,7 +119,7 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
 
     Once you have two LGTM, go ahead and label your PR: 
 
-    Label your PR with `to be merged`, and with the chapter number (eg `chapter1`, `chaper2`, `chapter_part1`)
+    Label your PR with `to be merged`, and with the chapter number (eg `chapter1`, `chaper2`, `chapter1_part1`)
 
     For smaller PRs, a single review may be sufficient, but if you are not 100% sure, then make sure you get a second review.
 
@@ -130,4 +129,4 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
 
     As part of the review, make sure that the PR is properly labelled according to the labelling section above.
 
-    Once you are satisfied, leave a LGTM (looks good to me) comment and, again, remove the `review` label and unassign yourself. If you are unsure about giving your LGTM, feel free to add a comment like "I think @joebloggs should look at this too", and it is up to the PR author to make sure that they do so.
+    Once you are satisfied, leave a LGTM (looks good to me) comment and, again, remove the `review` label and unassign yourself. If you are unsure about giving your LGTM, feel free to add a comment like "I think @medcl should look at this too", and it is up to the PR author to make sure that they do so.
