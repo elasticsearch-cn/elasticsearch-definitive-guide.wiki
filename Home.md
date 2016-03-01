@@ -1,0 +1,133 @@
+# 如何为<Elasticsearch权威指南>中文版贡献翻译/审校
+
+## Prerequisites
+     
+   * Github Account
+   * Forked version of Elasticsearch权威指南
+
+## Prepare translation
+
+  1. Fork the book repository to your own repository
+    
+    * login and goto https://github.com/elasticsearch-cn/elasticsearch-definitive-guide
+    
+    * click `Fork` and choose your own personal account
+    
+  2. Clone the book repository
+     * `git clone git@github.com:${USER_NAME}/elasticsearch-definitive-guide.git`
+
+  3. Add upstream to your repository
+    * `git remote add upstream https://github.com/elasticsearch-cn/elasticsearch-definitive-guide.git`
+    * Add the “PullRequest” Git alias (macro) to your Git config edit `.git/config` and add the following lines:
+
+  ```
+  [alias]
+  pr = "!f() { git fetch upstream pull/$1/head:pr/$1; }; f"
+  ```
+
+  4. Catch up with latest updates:
+
+    * `git checkout cn`
+    * `git pull --rebase upstream cn # upstream should point to elasticsearch-cn/elasticsearch-definitive-guide.git`
+
+    ## Create a chapter branch -- _Rule #1: Never work on master or cn!_
+    * `git checkout -b chapter/chapter1` for chapter 1 branch
+
+  5. Translate
+  6. Review locally （https://github.com/elastic/docs）
+    ```
+git clone git@github.com:elastic/docs.git
+```
+
+  ````
+./docs/build_docs.pl --doc   elasticsearch-definitive-guide/book.asciidoc --out output/
+```
+* Warning
+The output/dir/ will be deleted and recreated, so don’t point it at a directory with contents that you want to keep.
+
+  7. Send pull request
+  8. Wait for review（ find some guy review for you）
+  9. Review and modify
+  9. Wait for merge
+  8. Resource
+    * https://www.elastic.co/blog/the-fine-manual
+    * http://asciidoctor.org/docs/install-toolchain/
+    * http://asciidoctor.org/docs/install-asciidoctor-macosx/
+    * Chrome extension: Asciidoctor
+   
+ 
+
+    ### Note about squashing commits
+
+    You should also **never squash commits during the review** process at Github, since that forces the reviewer to evaluate
+    hundreds of lines of code in a new, squashed commits, instead of just the changes in specific commits. In other words, during the review process, keep adding and pushing commits, and after the review is done, perform a final rebase/squash/reword/etc on the branch, before merging it.
+
+    * Edit the commit message and add the following  as the last line:
+        * Closes #1234
+        * Save the file and close the editor
+    * `git checkout cn`            # Go back to cn to get latest commits
+    * `git pull --rebase upstream cn` # Rebase the cn
+    * `git checkout chapter/chapter1`    # Go back to the dev branch
+    * `git rebase cn`            # Rebase feature branch using cn
+    * `git push ${USER_NAME} chapter/chapter1` # Push to your remote
+
+    If you already pushed to your remote, and make changes to the history (like with rebase / squash), your push will be denied. In that case, you need to use the `--force` switch to overwrite the remote history:
+
+    ```
+    git push ${USER_NAME} feature/foobar -f # Force push to your remote
+    ```
+
+    Remember that it’s perfectly fine to overwrite your own history (ie. your fork, or private branch), but you must not (infact never!) overwrite shared history (ie. master, the cn branch, etc). In other words, force push to your fork or branch, but never to branches which you share with other developers and the world.
+
+    * Prepare a pull-request for your fix
+    * Go to your Github account and open a pull request for the the branch you just committed and pushed.
+    * The pull-request will get an ID, which is the last number in the github URL:
+        * https://github.com/elasticsearch-cn/elasticsearch-definitive-guide/pull/2985
+    * If you are a reviewer you can pull the pull-request by running:
+        * `git pr 2985` # Create a branch named “pr/2985” in your working copy (local)
+        * `git checkout cn && git pull --rebase upstream cn` # Get latest changes
+        * `git checkout pr/2985 && git rebase cn` # Rebase to latest cn
+    * Do your checking and review
+    * Go to pull thread and comment "LGTM"
+    * `git checkout cn && git merge pr/2895` # Merge the commits into cn
+    *  `git push upstream cn` # Push cn to the main repo
+    * Make sure to add the proper labels to the github issue/PR: see following section 
+    * Done
+
+    # Labelling pull requests & issues
+    
+      * `to be review` `review`  `to be merge` `done`
+  
+
+    # Translation Reviews
+
+    * Everybody does translation reviews.
+    * Everybody's translation gets reviewed before being merged.
+    * You should find a reviewer for your PR.
+    * You have to satisfy your reviewer.
+
+    ## As the reviewee:
+
+    When your translation is ready for review (which includes updating the documentation and modify), create a pull request on GitHub and add the `to be review` label.
+
+    Then find somebody to review your translation and assign the PR to that person.  You can find people who are interested in your PR touches in the [spreadsheet](https://docs.google.com/spreadsheets/d/1vzPqcYJfz6ouY053E6WUdvS9WR8XqcHPyB7_U-72b_Q/edit#gid=0) or from QQ group: 109764489 .
+
+    Generally, most PRs should be reviewed by at least two other people:
+    * For the first review, try to choose a less experienced person so that they have a chance to learn.
+    * Once you have satisfied the first reviewer, find somebody with more experience in the area to give the final LGTM (looks good to me).
+    * Try not to choose the same people all the time - spread the load.
+    * If a reviewer takes too long, feel free to bug them or to choose a different reviewer, but it is up to you to get your PR reviewed.
+
+    Once you have two LGTM, go ahead and label your PR: 
+
+    Label your PR with `to be merged`, and with the chapter number (eg `chapter1`, `chaper2`, `chapter_part1`)
+
+    For smaller PRs, a single review may be sufficient, but if you are not 100% sure, then make sure you get a second review.
+
+    ## As the reviewer:
+
+    If you have any questions, or suggestions, leave comments on the PR, remove the `review` label and unassign yourself.  It is up to the reviewee to make the appropriate corrections or to explain their choices to your satisfaction.
+
+    As part of the review, make sure that the PR is properly labelled according to the labelling section above.
+
+    Once you are satisfied, leave a LGTM (looks good to me) comment and, again, remove the `review` label and unassign yourself. If you are unsure about giving your LGTM, feel free to add a comment like "I think @joebloggs should look at this too", and it is up to the PR author to make sure that they do so.
