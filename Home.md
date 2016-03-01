@@ -87,8 +87,10 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
         * `git checkout pr/2985 && git rebase cn` # Rebase to latest cn
     * Do your checking and review
     * Go to pull thread and comment "LGTM"
+<del>
     * `git checkout cn && git merge pr/2895` # Merge the commits into cn
     *  `git push upstream cn` # Push cn to the main repo
+</del>
     * Make sure to add the proper labels to the github issue/PR: see following section 
     * Done
 
