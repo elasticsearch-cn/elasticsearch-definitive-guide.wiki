@@ -67,12 +67,12 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
     * `git pull --rebase upstream cn` # Rebase the cn
     * `git checkout chapter/chapter1`    # Go back to the dev branch
     * `git rebase cn`            # Rebase feature branch using cn
-    * `git push ${USER_NAME} chapter/chapter1` # Push to your remote
+    * `git push origin chapter/chapter1` # Push to your remote
 
     If you already pushed to your remote, and make changes to the history (like with rebase / squash), your push will be denied. In that case, you need to use the `--force` switch to overwrite the remote history:
 
     ```
-    git push ${USER_NAME} chapter/chapter1 -f # Force push to your remote
+    git push origin chapter/chapter1 -f # Force push to your remote
     ```
 
     Remember that it’s perfectly fine to overwrite your own history (ie. your fork, or private branch), but you must not (infact never!) overwrite shared history (ie. master, the cn branch, etc). In other words, force push to your fork or branch, but never to branches which you share with other developers and the world.
