@@ -49,7 +49,8 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
   8. Wait for review（ find some guy review for you）
   9. Review and modify
   9. Wait for merge
-  8. Resource
+  10. Merge to cn branch (Medcl)
+  11. Resource
     * https://www.elastic.co/blog/the-fine-manual
     * http://asciidoctor.org/docs/install-toolchain/
     * http://asciidoctor.org/docs/install-asciidoctor-macosx/
