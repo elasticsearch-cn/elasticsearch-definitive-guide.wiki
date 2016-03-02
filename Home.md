@@ -91,7 +91,8 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
         * `git pr 2985` # Create a branch named “pr/2985” in your working copy (local)
         * `git checkout cn && git pull --rebase upstream cn` # Get latest changes
         * `git checkout pr/2985 && git rebase cn` # Rebase to latest cn
-    * Do your checking and review
+    * Do your checking and review, please use web browser to view the final result
+       `/docs/build_docs.pl --doc   elasticsearch-definitive-guide/book.asciidoc --out es-book-output/ --open`
     * Go to pull thread and comment "LGTM"
 <del>
     * [DONT! do this now]`git checkout cn && git merge pr/2895` # Merge the commits into cn
