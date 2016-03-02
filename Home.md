@@ -30,6 +30,8 @@
     * `git checkout cn`
     * `git pull --rebase upstream cn # upstream should point to elasticsearch-cn/elasticsearch-definitive-guide.git`
 
+    *确定好你目前正在翻译的章节，excel里面只粗分到章，原则是一个人负责一章，千万不要弄错了，excel地址在qq群，先更新
+
     ## Create a chapter branch -- _Rule #1: Never work on master or cn!_
     * `git checkout -b chapter/chapter1` for chapter 1 branch
 
@@ -82,6 +84,8 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
    ### Prepare a pull-request for your fix
 
     * Go to your Github account and open a pull request for the the branch you just committed and pushed.
+      * 提交的pr标题：`chapter1_part1: /010_intro/05_What_is_it.asciidoc`
+        翻译完再来一个PR：`chapter1_part2: /010_intro/10_Installing_ES.asciidoc`
     * The pull-request will get an ID, which is the last number in the github URL:
         * https://github.com/elasticsearch-cn/elasticsearch-definitive-guide/pull/2985
 
