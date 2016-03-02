@@ -36,7 +36,7 @@
     * `git checkout -b chapter/chapter1` for chapter 1 branch
 
   5. Translate
-  6. Review locally （https://github.com/elastic/docs）
+  6. Review locally （ https://github.com/elastic/docs ）
     ```
 git clone git@github.com:elastic/docs.git
 ```
@@ -53,9 +53,10 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
   9. Wait for merge
   10. Merge to cn branch (Medcl)
   11. Resource
-    * https://www.elastic.co/blog/the-fine-manual
-    * http://asciidoctor.org/docs/install-toolchain/
-    * http://asciidoctor.org/docs/install-asciidoctor-macosx/
+    * 语法，编译工具：https://github.com/elastic/docs
+    * 文档说明：https://www.elastic.co/blog/the-fine-manual
+    * 文档编译工具：http://asciidoctor.org/docs/install-toolchain/
+    * mac下文档编译工具：http://asciidoctor.org/docs/install-asciidoctor-macosx/
     * Chrome extension: Asciidoctor
    
  
