@@ -84,8 +84,8 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
    ### Prepare a pull-request for your fix
 
     * Go to your Github account and open a pull request for the the branch you just committed and pushed.
-      * 提交的pr标题：`chapter1_part1: /010_intro/05_What_is_it.asciidoc`
-        翻译完再来一个PR：`chapter1_part2: /010_intro/10_Installing_ES.asciidoc`
+      * 每个章节下面有很多页，我们可以分批提交，如第一章第一次提交的pr，（章节+部分+文件路径）标题：`chapter1_part1: /010_intro/05_What_is_it.asciidoc`
+      * 如翻译完第二部分（另外一个文件）再来一个PR：`chapter1_part2: /010_intro/10_Installing_ES.asciidoc`
     * The pull-request will get an ID, which is the last number in the github URL:
         * https://github.com/elasticsearch-cn/elasticsearch-definitive-guide/pull/2985
 
