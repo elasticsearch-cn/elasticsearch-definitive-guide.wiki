@@ -58,14 +58,16 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
    
  
 
-    ### Note about squashing commits
+   ### Note about squashing commits
 
     You should also **never squash commits during the review** process at Github, since that forces the reviewer to evaluate
     hundreds of lines of code in a new, squashed commits, instead of just the changes in specific commits. In other words, during the review process, keep adding and pushing commits, and after the review is done, perform a final rebase/squash/reword/etc on the branch, before merging it.
 
+   ### Prepare push to your repo
+
     * `git checkout cn`            # Go back to cn to get latest commits
     * `git pull --rebase upstream cn` # Rebase the cn
-    * `git checkout chapter/chapter1`    # Go back to the dev branch
+    * `git checkout chapter/chapter1`    # Go back to the translation branch
     * `git rebase cn`            # Rebase feature branch using cn
     * `git push origin chapter/chapter1` # Push to your remote
 
@@ -77,7 +79,8 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
 
     Remember that it’s perfectly fine to overwrite your own history (ie. your fork, or private branch), but you must not (infact never!) overwrite shared history (ie. master, the cn branch, etc). In other words, force push to your fork or branch, but never to branches which you share with other developers and the world.
 
-    * Prepare a pull-request for your fix
+   ### Prepare a pull-request for your fix
+
     * Go to your Github account and open a pull request for the the branch you just committed and pushed.
     * The pull-request will get an ID, which is the last number in the github URL:
         * https://github.com/elasticsearch-cn/elasticsearch-definitive-guide/pull/2985
@@ -88,25 +91,25 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
     * Do your checking and review
     * Go to pull thread and comment "LGTM"
 <del>
-    * `git checkout cn && git merge pr/2895` # Merge the commits into cn
-    *  `git push upstream cn` # Push cn to the main repo
+    * [DONT! do this now]`git checkout cn && git merge pr/2895` # Merge the commits into cn
+    * [DONT! do this now]`git push upstream cn` # Push cn to the main repo
 </del>
     * Make sure to add the proper labels to the github issue/PR: see following section 
     * Done
 
-    # Labelling pull requests & issues
+   ### Labelling pull requests & issues
     
       * `to be review` `review`  `to be merge` `done`
   
 
-    # Translation Reviews
+   ### Translation Reviews
 
     * Everybody does translation reviews.
     * Everybody's translation gets reviewed before being merged.
     * You should find a reviewer for your PR.
     * You have to satisfy your reviewer.
 
-    ## As the reviewee:
+   ### As the reviewee:
 
     When your translation is ready for review (which includes updating the documentation and modify), create a pull request on GitHub and add the `to be review` label.
 
@@ -124,7 +127,7 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
 
     For smaller PRs, a single review may be sufficient, but if you are not 100% sure, then make sure you get a second review.
 
-    ## As the reviewer:
+   ### As the reviewer:
 
     If you have any questions, or suggestions, leave comments on the PR, remove the `review` label and unassign yourself.  It is up to the reviewee to make the appropriate corrections or to explain their choices to your satisfaction.
 
