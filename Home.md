@@ -84,6 +84,9 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
     * Go to your Github account and open a pull request for the the branch you just committed and pushed.
     * The pull-request will get an ID, which is the last number in the github URL:
         * https://github.com/elasticsearch-cn/elasticsearch-definitive-guide/pull/2985
+
+   ### Fetch a PR and review locally
+
     * If you are a reviewer you can pull the pull-request by running:
         * `git pr 2985` # Create a branch named “pr/2985” in your working copy (local)
         * `git checkout cn && git pull --rebase upstream cn` # Get latest changes
