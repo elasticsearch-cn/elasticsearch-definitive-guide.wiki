@@ -22,7 +22,11 @@
 
   ```
   [alias]
-  pr = "!f() { git fetch upstream pull/$1/head:pr/$1; }; f"
+        pr = "!f() { git fetch upstream pull/$1/head:pr/$1; }; f"
+
+[alias]
+       review = "!f() { git checkout cn && git pr $1 && git checkout cn && git pull --rebase upstream cn && git checkout pr/$1 && git rebase cn;}; f"
+
   ```
 
   4. Catch up with latest updates:
@@ -93,9 +97,11 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
    ### Fetch a PR and review locally
 
     * If you are a reviewer you can pull the pull-request by running (2985 is your pr id):
-        * `git pr 2985` # Create a branch named “pr/2985” in your working copy (local)
-        * `git checkout cn && git pull --rebase upstream cn` # Get latest changes
-        * `git checkout pr/2985 && git rebase cn` # Rebase to latest cn
+        * `git review 2985`
+        * or manually fetch PR
+          * `git pr 2985` # Create a branch named “pr/2985” in your working copy (local)
+          * `git checkout cn && git pull --rebase upstream cn` # Get latest changes
+          * `git checkout pr/2985 && git rebase cn` # Rebase to latest cn
     * Do your checking and review, please use web browser to view the final result
        `./docs/build_docs.pl --doc   elasticsearch-definitive-guide/book.asciidoc --out es-book-output/ --open`
     * Go to pull thread and comment "LGTM"
