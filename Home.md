@@ -69,6 +69,16 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
 
     You should also **never squash commits during the review** process at Github, since that forces the reviewer to evaluate
     hundreds of lines of code in a new, squashed commits, instead of just the changes in specific commits. In other words, during the review process, keep adding and pushing commits, and after the review is done, perform a final rebase/squash/reword/etc on the branch, before merging it.
+    ```
+git checkout your-chapter/chapters
+git merge-base  your-chapter/chapters cn
+git rebase -i sha1
+git rebase cn
+git checkout cn
+git merge your-chapter/chapters
+git log
+git push upstream cn
+    ```
 
    ### Prepare push to your repo
 
