@@ -110,6 +110,7 @@ The output/dir/ will be deleted and recreated, so don’t point it at a director
     * [DONT! do this now]`git push upstream cn` # Push cn to the main repo
 </del>
     * Make sure to add the proper labels to the github issue/PR: see following section 
+    * Clean local branch `git branch -D pr/2985` 
     * Done
 
    ### Labelling pull requests & issues
