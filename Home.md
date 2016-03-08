@@ -74,10 +74,6 @@ git checkout your-chapter/chapters
 git merge-base  your-chapter/chapters cn
 git rebase -i sha1
 git rebase cn
-git checkout cn
-git merge your-chapter/chapters
-git log
-git push upstream cn
     ```
 
    ### Prepare push to your repo
