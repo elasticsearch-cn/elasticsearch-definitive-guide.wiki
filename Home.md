@@ -37,7 +37,7 @@
     * 确定好你目前正在翻译的章节，excel里面只粗分到章，原则是一个人负责一章，千万不要弄错了，excel地址在qq群，先更新你的任务状态
 
     ## Create a chapter branch -- _Rule #1: Never work on master or cn!_
-    * `git checkout -b chapter/chapter1` for chapter 1 branch
+    * `git checkout -b chapter/chapter1_part1` for chapter #1 branch and the first doc in this chapter
 
   5. Translate
   6. Review locally （ https://github.com/elastic/docs ）
